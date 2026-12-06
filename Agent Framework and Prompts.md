@@ -20,8 +20,11 @@ Context: Start a fresh chat for each item in Agent 1's JSON output. Attach [Targ
 <br>
 Prompt:
 Read the attached paper and find every instance where the following source is cited:
+<br>
 Target Reference: [Insert citation_string]
+<br>
 Expected In-Text Marker: [Insert in_text_marker]
+<br>
 Extract every sentence that cites this source. Output ONLY a valid JSON object with no extra text. Example schema:
 ```
 {
@@ -45,10 +48,10 @@ Context: Start a fresh chat for each reference. Provide a web-search tool and pa
 Prompt 1: Read the provided source material for [Insert citation_string].
 <br>
 Prompt 2: Evaluate each usage in the JSON below against the actual content of the source material. Classify each claim into exactly one of these four classes:
-• SUPPORTED: The source directly backs up the claim and context.
-• PARTIALLY_SUPPORTED: The source touches on the topic, but the paper exaggerates, overgeneralizes, or misses key nuances.
-• NOT_SUPPORTED: The source says the opposite of what the paper claims, or does not contain the claimed information at all.
-• SOURCE_UNAVAILABLE: You cannot access or verify the source text.
+* SUPPORTED: The source directly backs up the claim and context.
+* PARTIALLY_SUPPORTED: The source touches on the topic, but the paper exaggerates, overgeneralizes, or misses key nuances.
+* NOT_SUPPORTED: The source says the opposite of what the paper claims, or does not contain the claimed information at all.
+* SOURCE_UNAVAILABLE: You cannot access or verify the source text.
 <br>
 Prompt 3: For any usage NOT classified as SUPPORTED, provide a clear reason and a rewritten sentence that accurately reflects the source. Output ONLY a valid JSON object. Example schema:
 ```
@@ -93,9 +96,9 @@ Context: Paste all JSON outputs from Agent 3 (all references) and Agent 4.
 Prompt: You are a research quality editor. Combine the JSON evaluation outputs from the Citation Verification Agents and the Missing Citation Auditor into a final report.
 Format the report using the following structure:
 1. Summary:
-• Total individual citation usages checked.
-• Breakdown count and percentage for SUPPORTED, PARTIALLY_SUPPORTED, NOT_SUPPORTED, and SOURCE_UNAVAILABLE (e.g., "19/23 usages Supported (82.6%)").
-• Total orphaned citations and uncited bibliography items.
+* Total individual citation usages checked.
+* Breakdown count and percentage for SUPPORTED, PARTIALLY_SUPPORTED, NOT_SUPPORTED, and SOURCE_UNAVAILABLE (e.g., "19/23 usages Supported (82.6%)").
+* Total orphaned citations and uncited bibliography items.
 2. Priority Citation Repairs: List every item marked NOT_SUPPORTED. Show the original sentence, the issue, and the suggested repair.
 3. Unverified Sources: List any references marked SOURCE_UNAVAILABLE that require manual human review.
 4. Bibliography & Missing Citation Fixes: List all orphaned citations, uncited bibliography entries, and flagged uncited claims from the auditor.

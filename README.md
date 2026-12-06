@@ -101,22 +101,6 @@ SCHOLARLY_CONTACT_EMAIL=YOUR_CONTACT_EMAIL
 
 Metadata is not evidence; many records have no abstract/full text. Attach accessible text before expecting a verification result. External search is disabled for synthetic demo projects.
 
-## Team handoff
-
-Read the two PDFs in `docs/`:
-
-- `CitationCop_App_and_Technical_Guide.pdf`
-- `CitationCop_Person_1_and_2_Integration_Roadmap.pdf`
-
-Editable source text is included as `docs/APP_GUIDE.md` and `docs/TEAM_ROADMAP.md`.
-
-The key seam is `citationcop/components.py`:
-
-- **Person 1:** `make_engine()`; implementations in `services/verification.py`, `services/llm.py`, `prompts/`, and research/evaluation work.
-- **Person 2:** `make_parser()` and `make_retriever()`; implementations in `services/parsing.py`, `services/retrieval.py`, reference/source identity, and dataset provenance.
-- **Person 3:** the application/API, UI, discovery wiring, persistence, repair review, exports and integration.
-
-Contracts live in `models.py` and `ports.py`. Do not return UI-specific dictionaries from parser/verifier/retriever replacements.
 
 ## Development and tests
 

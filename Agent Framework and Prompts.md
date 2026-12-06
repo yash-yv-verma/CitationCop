@@ -56,7 +56,7 @@ Prompt 2: Evaluate each usage in the JSON below against the actual content of th
 <br>
 Prompt 3: For any usage NOT classified as SUPPORTED, provide a clear reason and a rewritten sentence that accurately reflects the source. Output ONLY a valid JSON object. Example schema:
 
-```
+```json
 {
   "ref_id": "[Insert ref_id]",
   "citation_string": "[Insert citation_string]",

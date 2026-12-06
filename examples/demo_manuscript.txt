@@ -1,0 +1,25 @@
+AtlasNet: a synthetic citation audit example
+
+Introduction
+
+AtlasNet improves accuracy and reduces latency [1].
+
+AtlasNet reduces latency [1]. AtlasNet improves accuracy [2].
+
+BeaconNet improves calibration.
+
+AtlasNet achieves 96% accuracy [3].
+
+AtlasNet requires less memory [7].
+
+Sparse routing reduces compute [9].
+
+Methods
+
+We evaluate AtlasNet on a synthetic benchmark.
+
+References
+[1] Demo Authors. Accuracy observations for AtlasNet. 2025. Synthetic fixture, not a real publication.
+[2] Demo Authors. Latency observations for AtlasNet. 2025. Synthetic fixture, not a real publication.
+[3] Demo Authors. Accuracy measurement for AtlasNet. 2025. Synthetic fixture, not a real publication.
+[7] Demo Authors. Memory usage study. 2025. Synthetic fixture; source intentionally unavailable.

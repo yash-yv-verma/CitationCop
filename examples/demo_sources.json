@@ -1,0 +1,89 @@
+[
+  {
+    "id": "src_demo_accuracy",
+    "title": "Accuracy observations for AtlasNet (synthetic)",
+    "text": "AtlasNet improves accuracy. The example compares synthetic systems, not real models.",
+    "authors": [
+      "Demo Authors"
+    ],
+    "year": 2025,
+    "doi": "",
+    "url": "",
+    "ref_ids": [
+      "1"
+    ],
+    "scope": "full_text",
+    "origin": "demo",
+    "pages": [],
+    "metadata_verified": false,
+    "synthetic": true
+  },
+  {
+    "id": "src_demo_latency",
+    "title": "Latency observations for AtlasNet (synthetic)",
+    "text": "AtlasNet reduces latency. The observation is an invented workflow fixture.",
+    "authors": [
+      "Demo Authors"
+    ],
+    "year": 2025,
+    "doi": "",
+    "url": "",
+    "ref_ids": [
+      "2"
+    ],
+    "scope": "full_text",
+    "origin": "demo",
+    "pages": [],
+    "metadata_verified": false,
+    "synthetic": true
+  },
+  {
+    "id": "src_demo_number",
+    "title": "Accuracy measurement for AtlasNet (synthetic)",
+    "text": "AtlasNet achieves 91% accuracy. This number is synthetic and is not a research result.",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "url": "",
+    "ref_ids": [
+      "3"
+    ],
+    "scope": "full_text",
+    "origin": "demo",
+    "pages": [],
+    "metadata_verified": false,
+    "synthetic": true
+  },
+  {
+    "id": "src_demo_calibration",
+    "title": "Calibration observations for BeaconNet (synthetic)",
+    "text": "BeaconNet improves calibration. This is an invented source for testing missing-citation recommendations.",
+    "authors": [
+      "Demo Authors"
+    ],
+    "year": 2025,
+    "doi": "",
+    "url": "",
+    "ref_ids": [],
+    "scope": "full_text",
+    "origin": "demo",
+    "pages": [],
+    "metadata_verified": false,
+    "synthetic": true
+  },
+  {
+    "id": "src_demo_unrelated",
+    "title": "Unrelated botanical observations (synthetic)",
+    "text": "The synthetic plant grows in shaded environments. Its leaves have a smooth surface.",
+    "authors": [],
+    "year": 2025,
+    "doi": "",
+    "url": "",
+    "ref_ids": [],
+    "scope": "excerpt",
+    "origin": "demo",
+    "pages": [],
+    "metadata_verified": false,
+    "synthetic": true
+  }
+]

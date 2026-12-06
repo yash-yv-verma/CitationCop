@@ -1,0 +1,11 @@
+.env
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+artifacts/
+playwright-report/
+test-results/
+.DS_Store

@@ -39,6 +39,7 @@ Extract every sentence that cites this source. Output ONLY a valid JSON object w
   ]
 }
 ```
+
 If the reference is listed in the bibliography but never cited in the body text, return an empty "usages": [] array.
 
 

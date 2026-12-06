@@ -5,7 +5,8 @@ Context: Single chat with [Target Paper PDF] attached.
 <br>
 Prompt:
 Read the attached paper and extract every entry from the bibliography or references section. Output ONLY a valid JSON array of objects, with no markdown formatting or extra text. Example schema:
-```
+
+```json
 [
   {
     "ref_id": "1",
@@ -26,7 +27,8 @@ Target Reference: [Insert citation_string]
 Expected In-Text Marker: [Insert in_text_marker]
 <br>
 Extract every sentence that cites this source. Output ONLY a valid JSON object with no extra text. Example schema:
-```
+
+```json
 {
   "ref_id": "[Insert ref_id]",
   "citation_string": "[Insert citation_string]",
@@ -80,7 +82,8 @@ Prompt:
 Perform a strict citation audit on the attached paper across three specific areas. Do not flag common background knowledge. Output ONLY a valid JSON object with no extra text.
 1. Orphaned In-Text Citations: In-text citations (e.g., (Smith, 2020) or [14]) that do not have a matching entry in the bibliography.
 2. Uncited Bibliography Entries: Entries in the bibliography that are never cited in the body text. Example schema:
-```
+
+```json
 {
   "orphaned_in_text_citations": [
     { "marker": "(Smith, 2020)", "sentence": "Exact sentence where it appears." }

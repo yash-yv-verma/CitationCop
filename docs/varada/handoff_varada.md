@@ -1,8 +1,8 @@
 # Handoff for Varada — SciFact live results (Claude Sonnet 5.5)
 
-**Canonical results = v2** (all ValidationErrors repaired; 0 errors). See also `docs/poster_audit.md` before printing the poster, and `docs/REPRODUCE.md` / `python scripts/check_experiment.py` to verify or rerun.
+**Canonical results = v2** (all ValidationErrors repaired; 0 errors). See also `poster_audit.md` before printing, and `../REPRODUCE.md` / `python scripts/check_experiment.py` to verify or rerun.
 
-Raw prediction files: `runs/scifact_claude/test_*_v2.jsonl` (gitignored). Summaries: `docs/results/`.
+Raw prediction files: `runs/scifact_claude/test_*_v2.jsonl` (gitignored). Summaries: `../results/`.
 
 ## Send / print checklist (do this once)
 
@@ -35,7 +35,7 @@ On a paper-disjoint SciFact adaptation (225 fixed claim–abstract pairs; Claude
 | Evidence | Full abstract frozen per pair |
 | Methods | `direct`, `atomic` (`direct_review` skipped for budget) |
 | Primary metrics | 3-class macro-F1; false-acceptance rate |
-| Freeze | `docs/results/scifact_claude_frozen_v2.json` (quote-normalization repair) |
+| Freeze | `../results/scifact_claude_frozen_v2.json` (quote-normalization repair) |
 
 **Not claimed:** SciCiteVal, CiteWorth, CitationR, user study, calibrated probabilities.
 
@@ -69,7 +69,7 @@ On a paper-disjoint SciFact adaptation (225 fixed claim–abstract pairs; Claude
 
 Both methods predict **`partial` often on gold-supported** claims (~30+/86). SciFact has no partial gold label, so those hurt primary macro-F1. This is expected under thin abstracts and should be explained, not hidden.
 
-False accepts (predicted supported, gold not): **2** shared IDs — `scifact_105_36606083`, `scifact_1407_29863668`. Inspect before Q&A (`docs/poster_audit.md`).
+False accepts (predicted supported, gold not): **2** shared IDs — `scifact_105_36606083`, `scifact_1407_29863668`. Inspect before Q&A (`poster_audit.md`).
 
 Only **13/225** atomic runs produced more than one atom.
 
@@ -89,7 +89,7 @@ Only **13/225** atomic runs produced more than one atom.
 | Repair / Suggest | App + analysis panel; no user study |
 | Parse | Deterministic; UI inventory |
 
-## Poster (read `docs/poster_audit.md` first)
+## Poster (read `poster_audit.md` first)
 
 Big numbers: **FA 1.4%**, macro-F1 **0.75 / 0.76**, CI includes 0.  
 Footnote: adapted SciFact split; partial counted incorrect for primary F1.
@@ -98,14 +98,13 @@ Footnote: adapted SciFact split; partial counted incorrect for primary F1.
 
 | File | Purpose |
 | --- | --- |
-| `docs/handoff_varada.md` | This document |
-| `docs/REPRODUCE.md` | How to verify offline or rerun live |
-| `scripts/check_experiment.py` | One-command offline integrity check |
-| `docs/results/manifest_v2.json` | SHA-256s of canonical artifacts |
-| `docs/poster_audit.md` | Q&A / overclaim risks |
-| `docs/results/scifact_claude_comparison_v2.json` | Full metrics + bootstrap |
-| `docs/results/scifact_claude_frozen_v2.json` | Reproducibility hashes |
-| `docs/experiment_plan.md` / `prompt_review.md` | Design decisions |
+| `handoff_varada.md` | This document |
+| `poster_audit.md` | Q&A / overclaim risks |
+| `poster_edit_guide_varada.md` | Poster section guide |
+| `../results/` | Metrics JSON + manifest |
+| `../REPRODUCE.md` | Verify or rerun |
+| `scripts/check_experiment.py` | Offline integrity check |
+| `../experiment_plan.md` / `../prompt_review.md` | Design notes |
 | `runs/scifact_claude/test_*_v2.jsonl` | Full predictions (local) |
 
 ## Reproduce

@@ -48,6 +48,6 @@ SciFact has no `partial` gold class, so the label convention is fixed now:
 ## Amendments
 
 1. 2026-12-06 — Locked primary model to Claude Sonnet 5.5; strengthened prompts in place (schemas unchanged); rejected Ben's five-agent PDF/web-search design for the graded comparison.
-2. 2026-12-06 — After a 5-example dev pilot, froze `runs/scifact_claude/frozen_v1.json` and ran test `direct` and `atomic` once each (no `direct_review`). Results and Varada handoff: `docs/handoff_varada.md` and `docs/results/`.
-3. 2026-12-06 — Quote-field normalization (`id`→`evidence_id`) repaired ValidationErrors on cached failed rows only; canonical results are **v2** (`comparison_v2`, `frozen_v2_quote_norm`). Poster audit: `docs/poster_audit.md`.
+2. 2026-12-06 — After a 5-example dev pilot, froze `runs/scifact_claude/frozen_v1.json` and ran test `direct` and `atomic` once each (no `direct_review`). Results and Varada handoff: `docs/varada/handoff_varada.md` and `docs/results/`.
+3. 2026-12-06 — Quote-field normalization (`id`→`evidence_id`) repaired ValidationErrors on cached failed rows only; canonical results are **v2** (`comparison_v2`, `frozen_v2_quote_norm`). Poster audit: `docs/varada/poster_audit.md`.
 4. 2026-12-06 — Added `scripts/check_experiment.py` and `docs/REPRODUCE.md` so Varada/Yash can offline-verify or live-rerun without guessing paths.

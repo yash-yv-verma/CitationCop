@@ -2,7 +2,7 @@
 
 Update your 30×40 poster from this file. Keep the Create / Trace / Repair layout and the AtlasNet demo. Replace the old results block (tests passed, 24 hand-built cases) with Table 1 below. Don’t invent metrics.
 
-Sources: `docs/handoff_varada.md`, `docs/results/scifact_claude_comparison_v2.json`, `docs/poster_audit.md`.  
+Sources: `handoff_varada.md`, `../results/scifact_claude_comparison_v2.json`, `poster_audit.md`.  
 Print: ≤30×40 in portrait. ITS Fishbowl: order by Mon Dec 7.
 
 ---
@@ -167,6 +167,6 @@ Problem → system (quotes + approve edits) → Table 1 → takeaway (close race
 | This guide | Poster copy |
 | `handoff_varada.md` | Full numbers |
 | `poster_audit.md` | Overclaim risks |
-| `results/*_v2*` | Source metrics |
+| `../results/*_v2*` | Source metrics |
 
 Pre-print check: without looking at the screenshot, can you state the problem, both F1s, false-accept rate, and that the CI includes zero?

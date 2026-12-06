@@ -85,8 +85,8 @@ Footnote: “Paper-disjoint team split; not the official SciFact leaderboard. Pa
 
 ## Files
 
-- Numbers: `docs/results/scifact_claude_comparison_v2.json`
-- Narrative handoff: `docs/handoff_varada.md` (tables already v2; use the print checklist at the top)
+- Numbers: `../results/scifact_claude_comparison_v2.json`
+- Narrative handoff: `handoff_varada.md`
 - Predictions (local): `runs/scifact_claude/test_*_v2.jsonl`
 
 ## Enough for a course poster?

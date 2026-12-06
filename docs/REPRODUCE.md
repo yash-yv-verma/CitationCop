@@ -116,12 +116,14 @@ Notes:
 
 ## 5. What Varada needs (no rerun required)
 
-Already prepared:
+Already prepared under `docs/varada/`:
 
-- `docs/handoff_varada.md` — narrative + tables  
-- `docs/poster_audit.md` — Q&A / overclaim risks  
+- `docs/varada/README.md` — file index  
+- `docs/varada/handoff_varada.md` — narrative + tables  
+- `docs/varada/poster_edit_guide_varada.md` — poster edits  
+- `docs/varada/poster_audit.md` — Q&A / overclaim risks  
 - `docs/results/*_v2*` — metrics JSON  
-- `docs/experiment_plan.md` — preregistered design  
+- `docs/experiment_plan.md` — design notes  
 
 Canonical headline numbers:
 

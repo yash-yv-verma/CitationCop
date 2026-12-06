@@ -79,9 +79,9 @@ def main():
         else:
             print("OK docs/results comparison_v2 matches recomputation")
 
-    hand=(ROOT/"docs/handoff_varada.md").read_text()
-    if "0.750" not in hand or "0.757" not in hand: issues.append("handoff_varada.md missing canonical v2 F1 figures")
-    if "0.742" in hand or "0.729" in hand: issues.append("handoff_varada.md still quotes superseded v1 F1")
+    hand=(ROOT/"docs/varada/handoff_varada.md").read_text()
+    if "0.750" not in hand or "0.757" not in hand: issues.append("docs/varada/handoff_varada.md missing canonical v2 F1 figures")
+    if "0.742" in hand or "0.729" in hand: issues.append("docs/varada/handoff_varada.md still quotes superseded v1 F1")
 
     if issues:
         print("FAIL")

@@ -16,4 +16,4 @@ def make_engine(options: AuditOptions,settings: Settings,store: Store,run_id: st
     if options.engine=="heuristic": return HeuristicEngine()
     if not options.consent_live:
         raise ValueError("Explicit live-processing consent is required.")
-    return LLMEngine(JSONClient(settings,store,run_id,options.max_calls))
+    return LLMEngine(JSONClient(settings.for_provider(options.provider),store,run_id,options.max_calls))

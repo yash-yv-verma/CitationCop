@@ -3,7 +3,7 @@ No endpoint is called until LLM_ENABLED=true, a model is set and the user opts i
 Provider accounts must ALSO have their own spending limits.
 """
 from __future__ import annotations
-import json
+import json,time
 from pathlib import Path
 from urllib.parse import urlparse
 import httpx
@@ -53,10 +53,15 @@ class JSONClient:
         if cfg.llm_api_key: headers["Authorization"]="Bearer "+cfg.llm_api_key
         usage={}; completed=False
         try:
-            with httpx.Client(timeout=75,transport=self.transport,follow_redirects=False) as client:
-                response=client.post(cfg.llm_base_url.rstrip("/")+"/chat/completions",headers=headers,json=body)
+            response=None
+            # One paced retry on HTTP 429 only; other failures stay fail-closed with no hidden retry.
+            for attempt in range(2):
+                with httpx.Client(timeout=90,transport=self.transport,follow_redirects=False) as client:
+                    response=client.post(cfg.llm_base_url.rstrip("/")+"/chat/completions",headers=headers,json=body)
+                if response.status_code!=429 or attempt: break
+                time.sleep(20)
             if response.status_code>=400:
-                raise LLMError(f"Provider returned HTTP {response.status_code}. Check model, endpoint, token-parameter compatibility and provider limits. No automatic retry was made.")
+                raise LLMError(f"Provider returned HTTP {response.status_code}. Check model, endpoint, token-parameter compatibility and provider limits.")
             data=response.json(); usage=data.get("usage") or {}
             choice=data["choices"][0]
             if choice.get("finish_reason")=="length": raise LLMError("Model output hit its token limit; no verdict accepted.")
@@ -64,10 +69,16 @@ class JSONClient:
             if message.get("refusal"): raise LLMError("Provider declined the request; no verdict accepted.")
             content=message.get("content")
             if not isinstance(content,str): raise LLMError("Provider did not return JSON text.")
-            # Accept a single fenced JSON object, but never extract a guessed object from prose.
+            # Accept one JSON object: raw, fenced, or the first balanced {...} block. No prose salvage beyond that.
             cleaned=content.strip()
-            if cleaned.startswith("```json") and cleaned.endswith("```"): cleaned=cleaned[7:-3].strip()
-            output=json.loads(cleaned)
+            if cleaned.startswith("```"):
+                cleaned=cleaned.strip("`")
+                if cleaned.lower().startswith("json"): cleaned=cleaned[4:].strip()
+            try: output=json.loads(cleaned)
+            except json.JSONDecodeError:
+                start=cleaned.find("{"); end=cleaned.rfind("}")
+                if start<0 or end<=start: raise LLMError("Provider did not return JSON text.")
+                output=json.loads(cleaned[start:end+1])
             if not isinstance(output,dict): raise LLMError("Model output must be a JSON object.")
             in_tokens=int(usage.get("prompt_tokens",input_allowance)); out_tokens=int(usage.get("completion_tokens",cfg.llm_max_output))
             cost=(in_tokens*cfg.llm_input_rate+out_tokens*cfg.llm_output_rate)/1_000_000

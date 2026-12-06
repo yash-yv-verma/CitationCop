@@ -1,0 +1,201 @@
+[
+  {
+    "id": "scifact_1035_4547102",
+    "gold": "supported",
+    "direct": "error",
+    "atomic": "supported",
+    "claim": "Removal of H3K9me3 by ectopic expression of other H3K9 demethylases improves reprogramming efficiency in SCNT experiments.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "Removal of H3K9me3 by ectopic expression of other H3K9 demethylases improves reprogramming efficiency in SCNT experiment",
+        "label": "supported"
+      }
+    ],
+    "direct_reason": "ValidationError: 1 validation error for VerifyOutput\nquotes.1.id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='scifact_1035_4547102_e0', input_type=str]\n    For further information visit https://er"
+  },
+  {
+    "id": "scifact_1248_7209559",
+    "gold": "supported",
+    "direct": "partial",
+    "atomic": "supported",
+    "claim": "The peak incidence of fractures occurs during pubertal growth spurt in early adolescents.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "The peak incidence of fractures occurs during pubertal growth spurt in early adolescents",
+        "label": "supported"
+      }
+    ],
+    "direct_reason": "The evidence says distal forearm fracture incidence in children peaks around the pubertal growth spurt, and gives peak ages of 11-14 in boys and 8-11 in girls. This supports the core claim. But it covers only distal fore"
+  },
+  {
+    "id": "scifact_1260_24341590",
+    "gold": "contradicted",
+    "direct": "error",
+    "atomic": "contradicted",
+    "claim": "The relationship between a breast cancer patient's capacity to metabolize tamoxifen and treatment outcome is independent of the patient's genetic make-up.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "The relationship between a breast cancer patient's capacity to metabolize tamoxifen and treatment outcome is independent",
+        "label": "contradicted"
+      }
+    ],
+    "direct_reason": "ValidationError: 1 validation error for VerifyOutput\nquotes.0.id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='scifact_1260_24341590_e0', input_type=str]\n    For further information visit https://e"
+  },
+  {
+    "id": "scifact_21_41493639",
+    "gold": "insufficient",
+    "direct": "error",
+    "atomic": "insufficient",
+    "claim": "70% of burn patients are admitted for hospitalization and further treatment after appearing at hospital emergency wards or outpatient clinics.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "70% of burn patients are admitted for hospitalization and further treatment after appearing at hospital emergency wards ",
+        "label": "insufficient"
+      }
+    ],
+    "direct_reason": "ValidationError: 2 validation errors for VerifyOutput\nquotes.0.evidence_id\n  Field required [type=missing, input_value={'id': 'scifact_21_414936...ent and skin grafting.'}, input_type=dict]\n    For further information vi"
+  },
+  {
+    "id": "scifact_230_3067015",
+    "gold": "supported",
+    "direct": "partial",
+    "atomic": "supported",
+    "claim": "Carriers of the alcohol aldehyde dehydrogenase deficiency mutation drink less that non-carries.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "Carriers of the alcohol aldehyde dehydrogenase deficiency mutation drink less than non-carriers",
+        "label": "supported"
+      }
+    ],
+    "direct_reason": "The evidence says homozygous carriers of the ALDH2 null variant (*2*2) drink considerably less than wild-type homozygotes or heterozygotes. That supports the claim for homozygous carriers. The passage does not say that h"
+  },
+  {
+    "id": "scifact_357_18111172",
+    "gold": "insufficient",
+    "direct": "error",
+    "atomic": "insufficient",
+    "claim": "During non-homologous end joining, the ligation step is not as tolerant of disrepairs and other distortions when joining 3' of strand breaks as compared to 5' strand breaks.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "During non-homologous end joining, the ligation step is not as tolerant of disrepairs and other distortions when joining",
+        "label": "insufficient"
+      }
+    ],
+    "direct_reason": "ValidationError: 2 validation errors for VerifyOutput\nquotes.0.evidence_id\n  Field required [type=missing, input_value={'id': 'scifact_357_18111...ge by direct ligation.'}, input_type=dict]\n    For further information vi"
+  },
+  {
+    "id": "scifact_41_18174210",
+    "gold": "supported",
+    "direct": "error",
+    "atomic": "supported",
+    "claim": "A high microerythrocyte count protects against severe anemia in homozygous alpha (+)- thalassemia trait subjects.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "A high microerythrocyte count protects against severe anemia in homozygous alpha (+)- thalassemia trait subjects",
+        "label": "supported"
+      }
+    ],
+    "direct_reason": "ValidationError: 1 validation error for VerifyOutput\nquotes.0.id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='scifact_41_18174210_e0', input_type=str]\n    For further information visit https://err"
+  },
+  {
+    "id": "scifact_622_17000834",
+    "gold": "insufficient",
+    "direct": "error",
+    "atomic": "insufficient",
+    "claim": "Individuals with low serum vitamin D concentrations have decreased risk of multiple sclerosis.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "Individuals with low serum vitamin D concentrations have decreased risk of multiple sclerosis",
+        "label": "insufficient"
+      }
+    ],
+    "direct_reason": "ValidationError: 1 validation error for VerifyOutput\nquotes.0.id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='scifact_622_17000834_e0', input_type=str]\n    For further information visit https://er"
+  },
+  {
+    "id": "scifact_1219_9393969",
+    "gold": "insufficient",
+    "direct": "insufficient",
+    "atomic": "partial",
+    "claim": "The gene daf-16, which encodes forkhead Box O (FOXO), is required for all phenotypes associated with reduced insulin/insulin-like growth factor (Igf) signaling.",
+    "why": "direct correct, atomic not",
+    "atomic_atoms": [
+      {
+        "claim": "The gene daf-16 encodes forkhead Box O (FOXO)",
+        "label": "supported"
+      },
+      {
+        "claim": "The gene daf-16 is required for all phenotypes associated with reduced insulin/insulin-like growth factor (Igf) signalin",
+        "label": "insufficient"
+      }
+    ],
+    "direct_reason": "The abstract identifies DAF-16 as FOXO and says SWI/SNF is essential for DAF-16/FOXO-mediated processes such as dauer formation, stress resistance and longevity. It never says daf-16 is required for all phenotypes of red"
+  },
+  {
+    "id": "scifact_1259_24341590",
+    "gold": "supported",
+    "direct": "supported",
+    "atomic": "error",
+    "claim": "The relationship between a breast cancer patient's capacity to metabolize tamoxifen and treatment outcome is dependent on the patient's genetic make-up.",
+    "why": "direct correct, atomic not",
+    "atomic_atoms": [
+      {
+        "claim": "The relationship between a breast cancer patient's capacity to metabolize tamoxifen and treatment outcome is dependent o",
+        "label": "error"
+      }
+    ],
+    "direct_reason": "The abstract shows that tamoxifen metabolite formation depends on polymorphic CYP2D6, and that genotype-defined metabolism status (extensive, intermediate, poor) is associated with clinical outcomes. Decreased CYP2D6 act"
+  },
+  {
+    "id": "scifact_1304_12631697",
+    "gold": "insufficient",
+    "direct": "insufficient",
+    "atomic": "contradicted",
+    "claim": "Tirasemtiv targets cardiac muscle.",
+    "why": "direct correct, atomic not",
+    "atomic_atoms": [
+      {
+        "claim": "Tirasemtiv targets cardiac muscle",
+        "label": "contradicted"
+      }
+    ],
+    "direct_reason": "The passage describes CK-2017357 as a selective fast-skeletal-troponin activator that acts on skeletal muscle, which would conflict with a cardiac target. However, the passage never mentions tirasemtiv or links it to CK-"
+  },
+  {
+    "id": "scifact_1370_2425364",
+    "gold": "contradicted",
+    "direct": "contradicted",
+    "atomic": "insufficient",
+    "claim": "Vitamin D deficiency is unrelated to birth weight.",
+    "why": "direct correct, atomic not",
+    "atomic_atoms": [
+      {
+        "claim": "Vitamin D deficiency is unrelated to birth weight",
+        "label": "insufficient"
+      }
+    ],
+    "direct_reason": "The meta-analysis reports that low vitamin D (25-OHD) levels in pregnancy are associated with increased risk of low birthweight infants and lower birth weight, which is incompatible with the claim of no relationship. Not"
+  },
+  {
+    "id": "scifact_1395_17717391",
+    "gold": "insufficient",
+    "direct": "insufficient",
+    "atomic": "error",
+    "claim": "p16INK4A accumulation is  linked to an abnormal wound response caused by the microinvasive step of advanced Oral Potentially Malignant Lesions (OPMLs).",
+    "why": "direct correct, atomic not",
+    "atomic_atoms": [
+      {
+        "claim": "p16INK4A accumulation is  linked to an abnormal wound response caused by the microinvasive step of advanced Oral Potenti",
+        "label": "error"
+      }
+    ],
+    "direct_reason": "The evidence is about a p16(LUC) reporter mouse. It shows p16INK4a activation in emerging neoplasms and stromal cells, and it increases with aging. It says nothing about Oral Potentially Malignant Lesions, a microinvasiv"
+  }
+]

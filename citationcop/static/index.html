@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CitationCop | Evidence before confidence</title>
+<title>CitationCop</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b7d78'/%3E%3Cpath d='M9 16l5 5 9-11' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/style.css">
 <script type="module" src="/static/app.js"></script>
@@ -10,28 +10,28 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <aside class="sidebar">
-  <a class="brand" href="/" aria-label="CitationCop home"><span class="brand-icon">C<span>c</span></span><div>CitationCop<small>RESEARCH WITH RECEIPTS</small></div></a>
-  <div class="workspace-label">YOUR WORKSPACE</div>
+  <a class="brand" href="/" aria-label="CitationCop home"><span class="brand-icon">C<span>c</span></span><div>CitationCop<small>Local citation auditor</small></div></a>
+  <div class="workspace-label">Workspace</div>
   <nav id="nav" aria-label="Main navigation">
     <button data-view="overview" class="nav active"><span>&#9638;</span> Overview</button>
     <button data-view="audit" class="nav"><span>&#9678;</span> Citation audit <span id="nav-count" class="count"></span></button>
     <button data-view="sources" class="nav"><span>&#9649;</span> Source library</button>
     <button data-view="repairs" class="nav"><span>&#10003;</span> Review &amp; repair</button>
-    <button data-view="runs" class="nav"><span>&#8801;</span> Runs &amp; experiments</button>
+    <button data-view="runs" class="nav"><span>&#8801;</span> Runs</button>
   </nav>
-  <div class="workspace-label row between">MANUSCRIPTS<button class="icon-button" data-action="new" title="New manuscript">+</button></div>
+  <div class="workspace-label row between">Manuscripts<button class="icon-button" data-action="new" title="New manuscript">+</button></div>
   <div id="projects" class="projects"></div>
   <div class="sidebar-bottom">
-    <div class="privacy-dot"></div><strong>Local-first workspace</strong>
-    <p>Your review decisions stay here.<br>Live services are opt-in.</p>
-    <button class="nav" data-view="settings"><span>&#9881;</span> Setup &amp; usage</button>
-    <small>Academic research prototype &middot; v1.0</small>
+    <div class="privacy-dot"></div><strong>Runs on this machine</strong>
+    <p>Edits stay local.<br>Live LLM calls are optional.</p>
+    <button class="nav" data-view="settings"><span>&#9881;</span> Settings</button>
+    <small>CSE 592 prototype &middot; v1.0</small>
   </div>
 </aside>
 <div class="shell">
   <header class="topbar"><div class="crumb">Workspace <span>/</span> <strong id="crumb-title">Overview</strong></div><div class="row"><span id="mode-pill" class="pill">Checking configuration</span><button class="button secondary small" data-action="new">+ New manuscript</button></div></header>
-  <main id="main" tabindex="-1"><div class="loading">Opening your workspace...</div></main>
-  <footer class="app-footer">Evidence-grounded suggestions. Author-controlled changes. No misconduct verdicts.</footer>
+  <main id="main" tabindex="-1"><div class="loading">Loading…</div></main>
+  <footer class="app-footer">Findings cite the evidence you attached. Nothing is changed until you accept a repair.</footer>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="modal"><div id="modal-content"></div></dialog>

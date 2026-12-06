@@ -6,7 +6,7 @@ from citationcop.storage import Store
 
 @pytest.fixture
 def settings(tmp_path):
-    return Settings(data_dir=tmp_path,llm_enabled=False,external_search=False)
+    return Settings(data_dir=tmp_path,llm_enabled=False,external_search=False,providers={})
 
 @pytest.fixture
 def store(settings): return Store(settings.data_dir)

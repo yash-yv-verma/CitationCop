@@ -208,7 +208,7 @@ def create_app(settings: Settings | None=None) -> FastAPI:
     @app.post("/api/projects/{pid}/audits",status_code=202)
     def launch(pid: str,payload: AuditOptions):
         p=project(pid)
-        if payload.engine=="live" and (not payload.consent_live or not cfg.public()["live_ready"]):
+        if payload.engine=="live" and (not payload.consent_live or payload.provider not in {p["id"] for p in cfg.public()["providers"]}):
             raise HTTPException(422,"Configure the live provider and prices, then explicitly consent to sending data.")
         if not p["document"]["sentences"]: raise HTTPException(422,"No sentences were parsed. Inspect extraction first.")
         with active_lock:

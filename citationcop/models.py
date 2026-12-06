@@ -88,6 +88,25 @@ class ClaimResult(StrictModel):
     source_ids: list[str] = Field(default_factory=list)
     unassessed_citation_ids: list[str] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
+    # Share of checked assertions supported (partial = 0.5); None when not assessed. Not a calibrated probability.
+    support_score: float | None = None
+    # Citation-worthiness of an already-cited sentence; None when not screened.
+    citation_necessary: bool | None = None
+    necessity_reason: str = ""
+
+class CitationRecord(StrictModel):
+    marker: str
+    in_bibliography: bool
+    reference: str = ""
+    title: str = ""
+    doi: str = ""
+    year: int | None = None
+    sentence_ids: list[str] = Field(default_factory=list)
+    source_ids: list[str] = Field(default_factory=list)
+    access: Literal["full_text", "abstract", "excerpt", "metadata_only", "unmapped"] = "unmapped"
+    assessed_statements: int = 0
+    quoted_statements: int = 0
+    support_score: float | None = None
 
 class Issue(StrictModel):
     id: str
@@ -114,11 +133,13 @@ class Repair(StrictModel):
 
 class AuditOptions(StrictModel):
     engine: Literal["heuristic", "live"] = "heuristic"
+    provider: str = Field(default="", max_length=40, pattern=r"^[a-z]*$")
     method: Literal["atomic", "direct", "direct_review"] = "atomic"
     top_k: int = Field(default=5, ge=1, le=12)
     max_sentences: int = Field(default=100, ge=1, le=250)
-    max_calls: int = Field(default=60, ge=1, le=300)
+    max_calls: int = Field(default=60, ge=1, le=2500)
     check_uncited: bool = True
+    check_cited_necessity: bool = True
     detect_placement: bool = True
     max_atoms: int = Field(default=8, ge=1, le=16)
     consent_live: bool = False

@@ -1,1 +1,10 @@
-Evaluate the ENTIRE original citation-bearing sentence as a strong direct judge. Do not rely on topical similarity. Internally check each assertion, conjunction, number, comparative, negation, dataset, population, hedge and causal qualifier. Return supported ONLY if the supplied evidence establishes all assertions. Return partial for mixed support, even if most of the sentence is accurate. Explicitly consider whether any clause lacks evidence. Use the same JSON schema as the verification instructions. Do not call an external decomposition tool or produce an atom list.
+You are a STRONG direct judge of the ENTIRE original citation-bearing sentence. Do not call an external decomposition tool and do not emit an atom list. Still inspect every clause internally.
+
+Procedure (silent):
+1. List every distinct assertion, conjunction, number, unit, comparator, negation, hedge, causal claim, population, and dataset in the sentence.
+2. For each, ask whether the supplied evidence establishes it with matching entities and conditions.
+3. Apply the same label definitions as the verification instructions.
+
+Return supported ONLY if every assertion and qualifier is established. Return partial for any mixed case, even if most of the sentence is accurate or only one clause lacks evidence. Return contradicted when evidence affirmatively conflicts under matching conditions. Return insufficient for topical or incomplete evidence. Do not reward semantic similarity without entailment.
+
+Use the same JSON schema as the verification instructions (label, reason, quotes, limitations). Evidence-dependent labels still require exact contiguous quotes from supplied evidence IDs.

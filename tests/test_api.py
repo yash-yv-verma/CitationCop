@@ -40,6 +40,20 @@ def test_live_requires_configuration(client):
     p=client.post('/api/demo').json()
     assert client.post(f"/api/projects/{p['id']}/audits",json={'engine':'live','consent_live':True}).status_code==422
 
+def test_named_providers_selectable_without_secrets(tmp_path):
+    from fastapi.testclient import TestClient
+    from citationcop.app import create_app
+    from citationcop.config import Settings
+    profile={'label':'Anthropic Claude','base_url':'https://api.anthropic.com/v1','api_key':'test-secret','model':'claude-x','token_parameter':'max_tokens','json_mode':False,'input_rate':1.0,'output_rate':2.0}
+    cfg=Settings(data_dir=tmp_path,llm_enabled=True,llm_model='',external_search=False,providers={'anthropic':profile})
+    claude=cfg.for_provider('anthropic');assert claude.llm_model=='claude-x' and not claude.llm_json_mode and claude.public()['live_ready']
+    with TestClient(create_app(cfg),headers={'X-CitationCop':'1'}) as c:
+        data=c.get('/api/config').json();assert data['providers']==[{'id':'anthropic','label':'Anthropic Claude','model':'claude-x'}]
+        assert 'test-secret' not in str(data)
+        p=c.post('/api/demo').json()
+        assert c.post(f"/api/projects/{p['id']}/audits",json={'engine':'live','provider':'openai','consent_live':True}).status_code==422
+        assert c.post(f"/api/projects/{p['id']}/audits",json={'engine':'live','provider':'','consent_live':True}).status_code==422
+
 def test_stale_audit_edits_blocked(client):
     p=client.post('/api/demo').json();a=complete(client,p['id']);rid=a['repairs'][0]['id']
     client.put(f"/api/projects/{p['id']}/manuscript",json={'title':'Changed','text':'Changed manuscript text.'})

@@ -12,7 +12,7 @@ def main():
     claims=[json.loads(x) for x in open(a.claims,encoding='utf-8') if x.strip()]
     for claim in claims:
         if 'evidence' not in claim:raise ValueError('No evidence label field; this may be an unlabelled test file')
-        annotated=claim['evidence'];ids=list(annotated) if annotated else [str(x) for x in claim.get('cited_doc_ids',[])]
+        annotated=claim['evidence'];ids=list(annotated) if annotated else list(dict.fromkeys(str(x) for x in claim.get('cited_doc_ids',[])))
         for sid in ids:
             if sid not in corpus:continue
             annotations=annotated.get(sid,[]);labels={x['label'] for x in annotations}

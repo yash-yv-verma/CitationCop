@@ -38,6 +38,11 @@ def test_quote_validation():
 
 def test_quote_substring_exact():
     raw=VerifyOutput(label='supported',reason='x',quotes=[{'evidence_id':'e1','text':'true passage'}]);quotes,_=validate_quotes(raw,[ev('A true passage.')]);assert quotes[0].start==22
+    from citationcop.services.verification import normalize_verify_payload
+    raw=VerifyOutput.model_validate(normalize_verify_payload({'label':'supported','reason':'x','quotes':[{'id':'e1','text':'true passage'}],'limitations':[]}))
+    quotes,_=validate_quotes(raw,[ev('A true passage.')]);assert quotes and quotes[0].evidence_id=='e1'
+    raw=VerifyOutput.model_validate(normalize_verify_payload({'label':'supported','reason':'x','quotes':[{'id':'e1','evidence_id':'e1','text':'true passage'}],'limitations':[]}))
+    assert raw.quotes[0].evidence_id=='e1'
 
 def test_bm25_offsets():
     s=Source(id='s',title='T',text=('Alpha changes temperature. Beta improves accuracy. '*100),scope='full_text')

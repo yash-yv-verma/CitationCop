@@ -18,6 +18,17 @@ class VerifyOutput(StrictModel):
     reason: str
     quotes: list[OutputQuote] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
+
+def normalize_verify_payload(raw: dict) -> dict:
+    """Map quote.id -> evidence_id when models use the wrong key (common with Claude)."""
+    quotes=[]
+    for q in raw.get("quotes") or []:
+        if not isinstance(q,dict): quotes.append(q); continue
+        item=dict(q)
+        if "evidence_id" not in item and "id" in item: item["evidence_id"]=item.pop("id")
+        else: item.pop("id",None)
+        quotes.append(item)
+    return {**raw,"quotes":quotes}
 class DecomposeOutput(StrictModel):
     atoms: list[str] = Field(min_length=1,max_length=32)
 class WorthOutput(StrictModel):
@@ -109,7 +120,7 @@ class HeuristicEngine:
         return ". ".join(good)+"." if good else ""
 
 class LLMEngine:
-    VERSION="llm-evidence-v1"
+    VERSION="llm-evidence-v3"
     def __init__(self,client: JSONClient): self.client=client
 
     def decompose(self,text: str,context: str="",max_atoms: int=8) -> list[str]:
@@ -132,10 +143,10 @@ class LLMEngine:
         if not evidence: return Verdict(claim=claim,label="not_assessed",reason="No accessible evidence supplied.",engine="live")
         system=prompt("verify")+("\n"+prompt("direct") if direct else "")
         payload={"claim":strip_citations(claim),"evidence":[e.model_dump(include={"id","source_id","text","scope","page"}) for e in evidence]}
-        raw=VerifyOutput.model_validate(self.client.ask(system,payload))
+        raw=VerifyOutput.model_validate(normalize_verify_payload(self.client.ask(system,payload)))
         if review:
             payload["previous_judgment"]=raw.model_dump()
-            raw=VerifyOutput.model_validate(self.client.ask(system+"\nIndependently check and correct the previous judgment, especially missed qualifiers and unsupported clauses.",payload))
+            raw=VerifyOutput.model_validate(normalize_verify_payload(self.client.ask(system+"\nIndependently check and correct the previous judgment, especially missed qualifiers and unsupported clauses.",payload)))
         quotes,warnings=validate_quotes(raw,evidence)
         label=raw.label
         if label in {"supported","partial","contradicted"} and not quotes:

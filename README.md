@@ -16,7 +16,7 @@ Requires Python 3.11 or newer and internet for the initial Python package instal
 bash start.sh
 ```
 
-Open `http://127.0.0.1:8000`. Choose **Explore the working demo**. Keep the terminal open; Ctrl+C stops the server. The scripts create `.venv`, install the package, and copy `.env.example` to `.env` only when `.env` does not already exist.
+Open `http://127.0.0.1:8000`. Choose **Open demo project**. Keep the terminal open; Ctrl+C stops the server. The scripts create `.venv`, install the package, and copy `.env.example` to `.env` only when `.env` does not already exist.
 
 For subsequent starts without another installation check:
 
@@ -88,6 +88,19 @@ LLM_OUTPUT_USD_PER_MILLION=YOUR_CURRENT_OUTPUT_RATE
 DAILY_LLM_BUDGET_USD=2
 MAX_LLM_CALLS_PER_AUDIT=80
 ```
+
+To make several providers selectable in the audit form (and via `python -m evaluation.run --provider <name>`), set named profiles instead of, or alongside, the `LLM_*` block. A profile is listed only when its key, model and both rates are set:
+
+```dotenv
+LLM_ENABLED=true
+GEMINI_API_KEY=YOUR_LOCAL_KEY
+GEMINI_MODEL=YOUR_GEMINI_MODEL
+GEMINI_INPUT_USD_PER_MILLION=YOUR_CURRENT_INPUT_RATE
+GEMINI_OUTPUT_USD_PER_MILLION=YOUR_CURRENT_OUTPUT_RATE
+# Same four keys with OPENAI_ or ANTHROPIC_ prefixes.
+```
+
+Anthropic is reached through its OpenAI-compatible endpoint, which rejects `json_object` mode, so `ANTHROPIC_JSON_MODE` defaults to `false` and the prompts' JSON-only instruction plus server-side validation apply. Each run records the provider and model it used.
 
 Replace rate placeholders with numeric prices from your provider before starting. Some compatible providers require `max_tokens` instead. Do not assume every model supports JSON mode. The technical guide includes local Ollama settings, troubleshooting and a five-example pilot. Restart the app after configuration changes. The interface also requires explicit live-processing consent.
 

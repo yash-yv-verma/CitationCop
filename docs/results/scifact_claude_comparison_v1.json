@@ -1,0 +1,259 @@
+{
+  "labels": [
+    "supported",
+    "contradicted",
+    "insufficient"
+  ],
+  "methods": {
+    "direct": {
+      "n": 225,
+      "primary": {
+        "macro_f1": 0.7287781120183355,
+        "false_acceptance": 0.014388489208633094,
+        "coverage": 0.7777777777777778,
+        "n": 225,
+        "per_class": {
+          "supported": {
+            "f1": 0.6461538461538462,
+            "n": 86
+          },
+          "contradicted": {
+            "f1": 0.7692307692307693,
+            "n": 42
+          },
+          "insufficient": {
+            "f1": 0.770949720670391,
+            "n": 97
+          }
+        }
+      },
+      "partial_as_insufficient": {
+        "macro_f1": 0.7111888111888112,
+        "false_acceptance": 0.014388489208633094,
+        "coverage": 0.96,
+        "n": 225,
+        "per_class": {
+          "supported": {
+            "f1": 0.6461538461538462,
+            "n": 86
+          },
+          "contradicted": {
+            "f1": 0.7692307692307693,
+            "n": 42
+          },
+          "insufficient": {
+            "f1": 0.7181818181818181,
+            "n": 97
+          }
+        }
+      },
+      "binary_acceptance": {
+        "precision": 0.9545454545454546,
+        "recall": 0.4883720930232558,
+        "f1": 0.6461538461538462
+      },
+      "support_score_auroc": 0.8886565166471474,
+      "reliability": [
+        {
+          "score_range": [
+            0,
+            0.25
+          ],
+          "n": 140,
+          "gold_supported_rate": 0.1
+        },
+        {
+          "score_range": [
+            0.25,
+            0.5
+          ],
+          "n": 0,
+          "gold_supported_rate": null
+        },
+        {
+          "score_range": [
+            0.5,
+            0.75
+          ],
+          "n": 41,
+          "gold_supported_rate": 0.7317073170731707
+        },
+        {
+          "score_range": [
+            0.75,
+            1.0
+          ],
+          "n": 44,
+          "gold_supported_rate": 0.9545454545454546
+        }
+      ],
+      "errors": 9,
+      "partial_predictions": 41,
+      "mean_assessments_per_claim": 1.0,
+      "single_assessment_rate": 1.0,
+      "mean_latency_seconds": 2.9014108116552233,
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "calls": 225,
+      "cost_usd": 1.468234
+    },
+    "atomic": {
+      "n": 225,
+      "primary": {
+        "macro_f1": 0.7419643356252447,
+        "false_acceptance": 0.014388489208633094,
+        "coverage": 0.7822222222222223,
+        "n": 225,
+        "per_class": {
+          "supported": {
+            "f1": 0.6865671641791045,
+            "n": 86
+          },
+          "contradicted": {
+            "f1": 0.7640449438202247,
+            "n": 42
+          },
+          "insufficient": {
+            "f1": 0.7752808988764045,
+            "n": 97
+          }
+        }
+      },
+      "partial_as_insufficient": {
+        "macro_f1": 0.7289919147876551,
+        "false_acceptance": 0.014388489208633094,
+        "coverage": 0.9688888888888889,
+        "n": 225,
+        "per_class": {
+          "supported": {
+            "f1": 0.6865671641791045,
+            "n": 86
+          },
+          "contradicted": {
+            "f1": 0.7640449438202247,
+            "n": 42
+          },
+          "insufficient": {
+            "f1": 0.7363636363636363,
+            "n": 97
+          }
+        }
+      },
+      "binary_acceptance": {
+        "precision": 0.9583333333333334,
+        "recall": 0.5348837209302325,
+        "f1": 0.6865671641791045
+      },
+      "support_score_auroc": 0.9017901957503764,
+      "reliability": [
+        {
+          "score_range": [
+            0,
+            0.25
+          ],
+          "n": 135,
+          "gold_supported_rate": 0.08148148148148149
+        },
+        {
+          "score_range": [
+            0.25,
+            0.5
+          ],
+          "n": 1,
+          "gold_supported_rate": 1.0
+        },
+        {
+          "score_range": [
+            0.5,
+            0.75
+          ],
+          "n": 41,
+          "gold_supported_rate": 0.6829268292682927
+        },
+        {
+          "score_range": [
+            0.75,
+            1.0
+          ],
+          "n": 48,
+          "gold_supported_rate": 0.9583333333333334
+        }
+      ],
+      "errors": 7,
+      "partial_predictions": 42,
+      "mean_assessments_per_claim": 1.0666666666666667,
+      "single_assessment_rate": 0.9422222222222222,
+      "mean_latency_seconds": 5.181753566631427,
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "calls": 454,
+      "cost_usd": 1.752468
+    }
+  },
+  "ensemble_support_score": {
+    "members": [
+      "direct",
+      "atomic"
+    ],
+    "auroc": 0.9175171490714406,
+    "reliability": [
+      {
+        "score_range": [
+          0,
+          0.25
+        ],
+        "n": 133,
+        "gold_supported_rate": 0.06766917293233082
+      },
+      {
+        "score_range": [
+          0.25,
+          0.5
+        ],
+        "n": 7,
+        "gold_supported_rate": 0.7142857142857143
+      },
+      {
+        "score_range": [
+          0.5,
+          0.75
+        ],
+        "n": 39,
+        "gold_supported_rate": 0.717948717948718
+      },
+      {
+        "score_range": [
+          0.75,
+          1.0
+        ],
+        "n": 46,
+        "gold_supported_rate": 0.9565217391304348
+      }
+    ]
+  },
+  "paired_vs_direct": {
+    "atomic": {
+      "groups": 115,
+      "resamples": 2000,
+      "seed": 42,
+      "unit": "connected source-paper group",
+      "ci_95": {
+        "macro_f1": [
+          0.6631914409623748,
+          0.7919704393429295
+        ],
+        "false_acceptance": [
+          0.0,
+          0.038468992248061974
+        ]
+      },
+      "paired_delta_macro_f1_other_minus_primary": {
+        "point": 0.013186223606909131,
+        "ci_95": [
+          -0.018867630103999406,
+          0.0464778211246667
+        ]
+      }
+    }
+  }
+}

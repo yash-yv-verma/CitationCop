@@ -9,3 +9,7 @@ artifacts/
 playwright-report/
 test-results/
 .DS_Store
+course_material/
+data_raw/
+data_eval/
+runs/

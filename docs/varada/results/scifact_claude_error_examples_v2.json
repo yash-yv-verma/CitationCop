@@ -1,0 +1,171 @@
+[
+  {
+    "id": "scifact_1219_9393969",
+    "gold": "insufficient",
+    "direct": "insufficient",
+    "atomic": "partial",
+    "claim": "The gene daf-16, which encodes forkhead Box O (FOXO), is required for all phenotypes associated with reduced insulin/insulin-like growth factor (Igf) signaling.",
+    "why": "direct correct, atomic not",
+    "atomic_atoms": [
+      {
+        "claim": "The gene daf-16 encodes forkhead Box O (FOXO)",
+        "label": "supported"
+      },
+      {
+        "claim": "The gene daf-16 is required for all phenotypes associated with reduced insulin/insulin-like growth factor (Igf) signalin",
+        "label": "insufficient"
+      }
+    ],
+    "direct_reason": "The abstract identifies DAF-16 as FOXO and says SWI/SNF is essential for DAF-16/FOXO-mediated processes such as dauer formation, stress resistance and longevity. It never says daf-16 is required for all phenotypes of reduced insulin/IGF signaling, an"
+  },
+  {
+    "id": "scifact_1248_7209559",
+    "gold": "supported",
+    "direct": "partial",
+    "atomic": "supported",
+    "claim": "The peak incidence of fractures occurs during pubertal growth spurt in early adolescents.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "The peak incidence of fractures occurs during pubertal growth spurt in early adolescents",
+        "label": "supported"
+      }
+    ],
+    "direct_reason": "The evidence says distal forearm fracture incidence in children peaks around the pubertal growth spurt, and gives peak ages of 11-14 in boys and 8-11 in girls. This supports the core claim. But it covers only distal forearm fractures, not fractures i"
+  },
+  {
+    "id": "scifact_1304_12631697",
+    "gold": "insufficient",
+    "direct": "insufficient",
+    "atomic": "contradicted",
+    "claim": "Tirasemtiv targets cardiac muscle.",
+    "why": "direct correct, atomic not",
+    "atomic_atoms": [
+      {
+        "claim": "Tirasemtiv targets cardiac muscle",
+        "label": "contradicted"
+      }
+    ],
+    "direct_reason": "The passage describes CK-2017357 as a selective fast-skeletal-troponin activator that acts on skeletal muscle, which would conflict with a cardiac target. However, the passage never mentions tirasemtiv or links it to CK-2017357. The supplied text alo"
+  },
+  {
+    "id": "scifact_1370_2425364",
+    "gold": "contradicted",
+    "direct": "contradicted",
+    "atomic": "insufficient",
+    "claim": "Vitamin D deficiency is unrelated to birth weight.",
+    "why": "direct correct, atomic not",
+    "atomic_atoms": [
+      {
+        "claim": "Vitamin D deficiency is unrelated to birth weight",
+        "label": "insufficient"
+      }
+    ],
+    "direct_reason": "The meta-analysis reports that low vitamin D (25-OHD) levels in pregnancy are associated with increased risk of low birthweight infants and lower birth weight, which is incompatible with the claim of no relationship. Note the evidence concerns insuff"
+  },
+  {
+    "id": "scifact_230_3067015",
+    "gold": "supported",
+    "direct": "partial",
+    "atomic": "supported",
+    "claim": "Carriers of the alcohol aldehyde dehydrogenase deficiency mutation drink less that non-carries.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "Carriers of the alcohol aldehyde dehydrogenase deficiency mutation drink less than non-carriers",
+        "label": "supported"
+      }
+    ],
+    "direct_reason": "The evidence says homozygous carriers of the ALDH2 null variant (*2*2) drink considerably less than wild-type homozygotes or heterozygotes. That supports the claim for homozygous carriers. The passage does not say that heterozygous carriers drink les"
+  },
+  {
+    "id": "scifact_245_3430789",
+    "gold": "contradicted",
+    "direct": "contradicted",
+    "atomic": "insufficient",
+    "claim": "Charcoal is an effective treatment for acute paraquat poisoning.",
+    "why": "direct correct, atomic not",
+    "atomic_atoms": [
+      {
+        "claim": "Charcoal is an effective treatment for acute paraquat poisoning",
+        "label": "insufficient"
+      }
+    ],
+    "direct_reason": "The evidence concerns activated charcoal hemoperfusion in 19 paraquat-poisoned patients. The authors conclude it had little effect on avoiding acute kidney injury in severe poisoning, and 7 of 19 patients died. This does not support charcoal as an ef"
+  },
+  {
+    "id": "scifact_41_18174210",
+    "gold": "supported",
+    "direct": "partial",
+    "atomic": "supported",
+    "claim": "A high microerythrocyte count protects against severe anemia in homozygous alpha (+)- thalassemia trait subjects.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "A high microerythrocyte count protects against severe anemia in homozygous alpha (+)- thalassemia trait subjects",
+        "label": "supported"
+      }
+    ],
+    "direct_reason": "The evidence supports that the increased erythrocyte count and microcytosis in homozygous alpha(+)-thalassaemia children may contribute to protection against severe malarial anaemia. However, the source frames this as a modeled, hedged contribution ("
+  },
+  {
+    "id": "scifact_93_2692522",
+    "gold": "supported",
+    "direct": "partial",
+    "atomic": "supported",
+    "claim": "Aggravated inflammation is dependent on NLRP3 inflammasome activation.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "Aggravated inflammation is dependent on NLRP3 inflammasome activation",
+        "label": "supported"
+      }
+    ],
+    "direct_reason": "The abstract shows that crystal-induced inflammation (neutrophil influx in peritonitis) is impaired when inflammasome components, including NALP3, are deficient. This supports a role for NLRP3 inflammasome activation in crystal-induced inflammation. "
+  },
+  {
+    "id": "scifact_989_9988425",
+    "gold": "insufficient",
+    "direct": "contradicted",
+    "atomic": "insufficient",
+    "claim": "Pure neural progenitor cell (NPC) populations can only be obtained from cell cultures that undergo passaging, filtration, or other isolation and cell sorting methods.",
+    "why": "atomic correct, direct not",
+    "atomic_atoms": [
+      {
+        "claim": "Pure neural progenitor cell (NPC) populations can only be obtained from cell cultures that undergo passaging, filtration",
+        "label": "insufficient"
+      }
+    ],
+    "direct_reason": "The claim says pure NPC populations can only be obtained through passaging, filtration, or isolation and sorting. The abstract reports that FGF-2 and EGF in basal medium are sufficient to derive and continuously expand pure neural stem cell cultures."
+  },
+  {
+    "id": "scifact_105_36606083",
+    "gold": "contradicted",
+    "direct": "supported",
+    "atomic": "supported",
+    "claim": "Alteration of origin firing causes changes in termination zones of Okazaki fragments.",
+    "why": "false accept (both)",
+    "direct_reason": "The abstract reports that Okazaki fragment sequencing was used to map replication fork directionality and termination. In a strain where late origins fire early, the authors conclude termination is largely passive and the replication profile is predo",
+    "atomic_atoms": [
+      {
+        "claim": "Alteration of origin firing causes changes in termination zones of Okazaki fragments",
+        "label": "supported"
+      }
+    ]
+  },
+  {
+    "id": "scifact_1407_29863668",
+    "gold": "insufficient",
+    "direct": "supported",
+    "atomic": "supported",
+    "claim": "\u03b21/Ketel is able to bind microtubules.",
+    "why": "false accept (both)",
+    "direct_reason": "The abstract states that wild-type Drosophila importin-beta can bind microtubules, with binding decreasing on RanGTP interaction. This matches the claim that \u03b21/Ketel binds microtubules, assuming \u03b21/Ketel is Drosophila importin-beta.",
+    "atomic_atoms": [
+      {
+        "claim": "\u03b21/Ketel is able to bind microtubules",
+        "label": "supported"
+      }
+    ]
+  }
+]

@@ -7,7 +7,7 @@ from citationcop.services.scholarly import ScholarClient,ScholarError,rebuild_ab
 
 @pytest.fixture
 def live_settings(settings):
-    settings.llm_enabled=True;settings.llm_model='mock-model';settings.llm_api_key='test-secret';settings.llm_input_rate=1;settings.llm_output_rate=2
+    settings.llm_enabled=True;settings.llm_base_url='https://api.openai.com/v1';settings.llm_model='mock-model';settings.llm_api_key='test-secret';settings.llm_input_rate=1;settings.llm_output_rate=2
     return settings
 
 def provider_response(request):
@@ -41,10 +41,16 @@ def test_invalid_json_retains_reservation(live_settings,store):
     with pytest.raises(LLMError):c.ask('x',{})
     row=store.usage()[0];assert row['status']=='failed_or_unknown' and row['reserved']>0
 
-def test_provider_failure_no_retry(live_settings,store):
-    calls=[]
+def test_rate_limit_retries_once(live_settings,store,monkeypatch):
+    calls=[]; monkeypatch.setattr('citationcop.services.llm.time.sleep',lambda *_:None)
     def fail(req):calls.append(req);return httpx.Response(429,json={})
-    with pytest.raises(LLMError):JSONClient(live_settings,store,'r',5,transport=httpx.MockTransport(fail)).ask('x',{})
+    with pytest.raises(LLMError,match='429'):JSONClient(live_settings,store,'r',5,transport=httpx.MockTransport(fail)).ask('x',{})
+    assert len(calls)==2
+
+def test_non_rate_limit_failure_no_retry(live_settings,store):
+    calls=[]
+    def fail(req):calls.append(req);return httpx.Response(500,json={})
+    with pytest.raises(LLMError,match='500'):JSONClient(live_settings,store,'r',5,transport=httpx.MockTransport(fail)).ask('x',{})
     assert len(calls)==1
 
 def test_external_search_opt_in(settings,store):
@@ -77,7 +83,7 @@ def test_live_orchestration_with_mocked_provider(live_settings,store,monkeypatch
         body=json.loads(request.content);system=body['messages'][0]['content'];payload=json.loads(body['messages'][1]['content'])
         baseline=HeuristicEngine()
         if 'independently checkable factual assertions' in system:out={'atoms':baseline.decompose(payload['claim'])}
-        elif 'reasonable candidate for external citation' in system:
+        elif 'citation-worthiness screening' in system or 'externally verifiable claim' in system:
             needed,reason=baseline.citation_needed(payload['text'],payload['section']);out={'needed':needed,'reason':reason}
         else:
             evidence=[Evidence(id=e['id'],source_id=e['source_id'],text=e['text'],start=0,end=len(e['text']),scope=e['scope']) for e in payload['evidence']]
